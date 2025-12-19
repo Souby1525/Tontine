@@ -1,0 +1,280 @@
+{
+  "exemples": {
+    "creation_tontine_avec_membres": {
+      "methode": "POST",
+      "url": "/api/tontines",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_TOKEN"
+      },
+      "body": {
+        "name": "Tontine Amis Enfance",
+        "description": "Notre tontine entre amis d'enfance",
+        "cotisationAmount": 5000,
+        "frequency": "monthly",
+        "startDate": "2025-12-20T00:00:00Z",
+        "maxMembers": 12,
+        "isPrivate": false,
+        "autoDistribution": true,
+        "paymentMethods": ["mobile_money", "bank_transfer", "cash"],
+        "createdBy": "USER_OBJECT_ID_HERE",
+        "members": [
+          {
+            "name": "Jean Dupont",
+            "phone": "+229 97 45 67 89"
+          },
+          {
+            "name": "Marie Kouame",
+            "phone": "+229 96 32 54 76"
+          },
+          {
+            "name": "Paul Assi",
+            "phone": "+229 95 11 22 33"
+          },
+          {
+            "name": "Sophie Blanc",
+            "phone": "+229 94 33 44 55"
+          }
+        ]
+      },
+      "reponse": {
+        "status": 201,
+        "data": {
+          "_id": "65a1b2c3d4e5f6g7h8i9j0k1",
+          "name": "Tontine Amis Enfance",
+          "description": "Notre tontine entre amis d'enfance",
+          "cotisationAmount": 5000,
+          "frequency": "monthly",
+          "startDate": "2025-12-20T00:00:00.000Z",
+          "maxMembers": 12,
+          "isPrivate": false,
+          "autoDistribution": true,
+          "paymentMethods": ["mobile_money", "bank_transfer", "cash"],
+          "createdBy": "USER_ID",
+          "members": [
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k2",
+              "name": "Jean Dupont",
+              "phone": "+229 97 45 67 89",
+              "userId": null
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k3",
+              "name": "Marie Kouame",
+              "phone": "+229 96 32 54 76",
+              "userId": null
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k4",
+              "name": "Paul Assi",
+              "phone": "+229 95 11 22 33",
+              "userId": null
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k5",
+              "name": "Sophie Blanc",
+              "phone": "+229 94 33 44 55",
+              "userId": null
+            }
+          ],
+          "tours": [],
+          "createdAt": "2025-12-16T10:30:00.000Z",
+          "updatedAt": "2025-12-16T10:30:00.000Z",
+          "__v": 0
+        }
+      }
+    },
+
+    "ajouter_membre": {
+      "methode": "POST",
+      "url": "/api/tontines/65a1b2c3d4e5f6g7h8i9j0k1/members",
+      "headers": {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer YOUR_TOKEN"
+      },
+      "body": {
+        "name": "Diana Noir",
+        "phone": "+229 93 22 11 00"
+      },
+      "reponse": {
+        "status": 200,
+        "data": {
+          "_id": "65a1b2c3d4e5f6g7h8i9j0k1",
+          "name": "Tontine Amis Enfance",
+          "members": [
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k2",
+              "name": "Jean Dupont",
+              "phone": "+229 97 45 67 89"
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k3",
+              "name": "Marie Kouame",
+              "phone": "+229 96 32 54 76"
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k4",
+              "name": "Paul Assi",
+              "phone": "+229 95 11 22 33"
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k5",
+              "name": "Sophie Blanc",
+              "phone": "+229 94 33 44 55"
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k6",
+              "name": "Diana Noir",
+              "phone": "+229 93 22 11 00",
+              "userId": null
+            }
+          ]
+        }
+      }
+    },
+
+    "get_tontine_detail": {
+      "methode": "GET",
+      "url": "/api/tontines/65a1b2c3d4e5f6g7h8i9j0k1",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
+      },
+      "reponse": {
+        "status": 200,
+        "data": {
+          "id": "65a1b2c3d4e5f6g7h8i9j0k1",
+          "name": "Tontine Amis Enfance",
+          "description": "Notre tontine entre amis d'enfance",
+          "cotisationAmount": 5000,
+          "frequency": "monthly",
+          "createdAt": "2025-12-16T10:30:00.000Z",
+          "createdBy": {
+            "_id": "USER_ID",
+            "name": "Admin User",
+            "email": "admin@example.com"
+          },
+          "members": [
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k2",
+              "name": "Jean Dupont",
+              "phone": "+229 97 45 67 89"
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k3",
+              "name": "Marie Kouame",
+              "phone": "+229 96 32 54 76"
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k4",
+              "name": "Paul Assi",
+              "phone": "+229 95 11 22 33"
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k5",
+              "name": "Sophie Blanc",
+              "phone": "+229 94 33 44 55"
+            },
+            {
+              "_id": "65a1b2c3d4e5f6g7h8i9j0k6",
+              "name": "Diana Noir",
+              "phone": "+229 93 22 11 00"
+            }
+          ],
+          "maxMembers": 12,
+          "isPrivate": false,
+          "autoDistribution": true,
+          "paymentMethods": ["mobile_money", "bank_transfer", "cash"],
+          "status": "pending",
+          "transactions": []
+        }
+      }
+    },
+
+    "supprimer_membre": {
+      "methode": "DELETE",
+      "url": "/api/tontines/65a1b2c3d4e5f6g7h8i9j0k1/members/65a1b2c3d4e5f6g7h8i9j0k6",
+      "headers": {
+        "Authorization": "Bearer YOUR_TOKEN"
+      },
+      "reponse": {
+        "status": 200,
+        "data": {
+          "message": "Membre supprimé",
+          "tontine": {
+            "_id": "65a1b2c3d4e5f6g7h8i9j0k1",
+            "members": [
+              {
+                "_id": "65a1b2c3d4e5f6g7h8i9j0k2",
+                "name": "Jean Dupont",
+                "phone": "+229 97 45 67 89"
+              },
+              {
+                "_id": "65a1b2c3d4e5f6g7h8i9j0k3",
+                "name": "Marie Kouame",
+                "phone": "+229 96 32 54 76"
+              },
+              {
+                "_id": "65a1b2c3d4e5f6g7h8i9j0k4",
+                "name": "Paul Assi",
+                "phone": "+229 95 11 22 33"
+              },
+              {
+                "_id": "65a1b2c3d4e5f6g7h8i9j0k5",
+                "name": "Sophie Blanc",
+                "phone": "+229 94 33 44 55"
+              }
+            ]
+          }
+        }
+      }
+    },
+
+    "erreur_max_membres": {
+      "methode": "POST",
+      "url": "/api/tontines/65a1b2c3d4e5f6g7h8i9j0k1/members",
+      "scenario": "Le groupe a 12 membres et maxMembers est 12",
+      "reponse": {
+        "status": 400,
+        "error": {
+          "message": "Nombre maximum de membres atteint"
+        }
+      }
+    },
+
+    "erreur_tontine_introuvable": {
+      "methode": "GET",
+      "url": "/api/tontines/INVALID_ID",
+      "reponse": {
+        "status": 404,
+        "error": {
+          "message": "Tontine non trouvée"
+        }
+      }
+    },
+
+    "erreur_validation": {
+      "methode": "POST",
+      "url": "/api/tontines",
+      "body_invalide": {
+        "name": "Tontine Test",
+        "cotisationAmount": 5000
+      },
+      "reponse": {
+        "status": 500,
+        "error": {
+          "message": "Field required: frequency"
+        }
+      }
+    }
+  },
+
+  "curl_examples": {
+    "creer_tontine": "curl -X POST http://localhost:5000/api/tontines -H 'Content-Type: application/json' -H 'Authorization: Bearer YOUR_TOKEN' -d '{\"name\":\"Tontine Test\",\"cotisationAmount\":5000,\"frequency\":\"monthly\",\"createdBy\":\"USER_ID\",\"members\":[{\"name\":\"Jean\",\"phone\":\"+229 97 45 67 89\"}]}'",
+    
+    "ajouter_membre": "curl -X POST http://localhost:5000/api/tontines/TONTINE_ID/members -H 'Content-Type: application/json' -H 'Authorization: Bearer YOUR_TOKEN' -d '{\"name\":\"Marie\",\"phone\":\"+229 96 32 54 76\"}'",
+    
+    "get_detail": "curl -X GET http://localhost:5000/api/tontines/TONTINE_ID -H 'Authorization: Bearer YOUR_TOKEN'",
+    
+    "supprimer_membre": "curl -X DELETE http://localhost:5000/api/tontines/TONTINE_ID/members/MEMBER_ID -H 'Authorization: Bearer YOUR_TOKEN'"
+  }
+}
